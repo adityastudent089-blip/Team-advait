@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import {
   ArrowDownRight, ArrowRight, CalendarDays, MapPin, Search, Menu, X,
   Music2, Mic2, Trophy, Palette, HeartHandshake, GraduationCap, Utensils,
@@ -76,6 +76,25 @@ function EventModal({ event, onClose, onRegister }) {
 }
 
 function App() {
+  // Dark mode state
+const [darkMode, setDarkMode] = useState(() => {
+  return localStorage.getItem('theme') === 'dark'
+})
+
+// Apply theme whenever darkMode changes
+useEffect(() => {
+  document.documentElement.setAttribute(
+    'data-theme',
+    darkMode ? 'dark' : 'light'
+  )
+
+  localStorage.setItem('theme', darkMode ? 'dark' : 'light')
+}, [darkMode])
+
+// Toggle theme
+function toggleTheme() {
+  setDarkMode(prev => !prev)
+}
   const [activeCategory, setActiveCategory] = useState('All events')
   const [search, setSearch] = useState('')
   const [mobileMenu, setMobileMenu] = useState(false)
@@ -106,7 +125,15 @@ function App() {
           <button onClick={() => goTo('discover')}>Discover</button><button onClick={() => goTo('calendar')}>What's on</button><button onClick={() => goTo('about')}>For organisers</button>
           <button className="mobile-host-link" onClick={() => goTo('host')}>Host an event <ArrowRight size={16} /></button>
         </nav>
-        <div className="header-actions"><button className="saved-count" onClick={() => { setActiveCategory('All events'); setSearch(''); goTo('discover') }}><Bookmark size={16} /> Saved <span>{saved.length}</span></button><button className="button button-dark header-host" onClick={() => goTo('host')}>＋ Host an event</button><button className="menu-toggle" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle navigation">{mobileMenu ? <X /> : <Menu />}</button></div>
+        <div className="header-actions"><button
+  className="theme-toggle"
+  onClick={toggleTheme}
+  aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+  title={darkMode ? 'Light Mode' : 'Dark Mode'}
+>
+  {darkMode ? '☀️' : '🌙'}
+  <span>{darkMode ? 'Light' : 'Dark'}</span>
+</button> <button className="saved-count" onClick={() => { setActiveCategory('All events'); setSearch(''); goTo('discover') }}><Bookmark size={16} /> Saved <span>{saved.length}</span></button><button className="button button-dark header-host" onClick={() => goTo('host')}>＋ Host an event</button><button className="menu-toggle" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle navigation">{mobileMenu ? <X /> : <Menu />}</button></div>
       </header>
 
       <main id="top">
