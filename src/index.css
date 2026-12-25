@@ -624,3 +624,22 @@ body,
   }
 
 }
+/* Fix dark mode button visibility */
+
+[data-theme="dark"] .button-dark {
+  background: #263449;
+  color: #ffffff;
+  border-color: #475569;
+}
+
+[data-theme="dark"] .button-dark:hover {
+  background: #3887f6;
+  color: #ffffff;
+  border-color: #3887f6;
+}
+
+[data-theme="dark"] .button-done {
+  background: #526b2b;
+  color: #ffffff;
+  border-color: #78934b;
+}
