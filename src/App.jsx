@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect } from 'react'
+import StudentDashboard from './components/StudentDashboard'
 import {
   ArrowDownRight, ArrowRight, CalendarDays, MapPin, Search, Menu, X,
   Music2, Mic2, Trophy, Palette, HeartHandshake, GraduationCap, Utensils,
@@ -76,9 +77,20 @@ function EventModal({ event, onClose, onRegister }) {
 }
 
 function App() {
+  const [showStudentDashboard, setShowStudentDashboard] = useState(false)
   // Dark mode state
 const [darkMode, setDarkMode] = useState(() => {
+  if (showStudentDashboard) {
+  return (
+    <StudentDashboard
+      savedCount={saved.length}
+      registeredCount={registered.length}
+      onBack={() => setShowStudentDashboard(false)}
+    />
+  )
+}
   return localStorage.getItem('theme') === 'dark'
+  
 })
 
 // Apply theme whenever darkMode changes
@@ -118,6 +130,7 @@ function toggleTheme() {
   function submitHost(e) { e.preventDefault(); setHostSubmitted(true) }
 
   return (
+    
     <div className="site-shell">
       <header className="site-header">
         <a className="brand" href="#top" onClick={() => goTo('top')} aria-label="CampusLoop home"><span className="brand-mark"><span /><span /><span /></span><span>SLIET<span className="brand-light">GATHERIFY</span><small>Together we can,Make a difference</small> </span></a>
@@ -131,9 +144,15 @@ function toggleTheme() {
   aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
   title={darkMode ? 'Light Mode' : 'Dark Mode'}
 >
+  
   {darkMode ? '☀️' : '🌙'}
   <span>{darkMode ? 'Light' : 'Dark'}</span>
-</button> <button className="saved-count" onClick={() => { setActiveCategory('All events'); setSearch(''); goTo('discover') }}><Bookmark size={16} /> Saved <span>{saved.length}</span></button><button className="button button-dark header-host" onClick={() => goTo('host')}>＋ Host an event</button><button className="menu-toggle" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle navigation">{mobileMenu ? <X /> : <Menu />}</button></div>
+</button> <button className="saved-count" onClick={() => { setActiveCategory('All events'); setSearch(''); goTo('discover') }}><Bookmark size={16} /> Saved <span>{saved.length}</span></button><button className="button button-dark header-host" onClick={() => goTo('host')}>＋ Host an event</button> <button
+  className="saved-count"
+  onClick={() => setShowStudentDashboard(true)}
+>
+  Student Dashboard
+</button> <button className="menu-toggle" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle navigation">{mobileMenu ? <X /> : <Menu />}</button></div>
       </header>
 
       <main id="top">
